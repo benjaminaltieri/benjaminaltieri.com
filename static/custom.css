@@ -126,3 +126,86 @@ code, pre {
         padding: 0.3rem 0.6rem;
     }
 }
+
+/* ============================================
+   Clean Syntax-Highlighted Code Block
+   Uses page with config-file aesthetic
+   ============================================ */
+
+/* Main code block container */
+.code-block {
+    background: #1e1e1e; /* Slightly lighter than page bg */
+    border-radius: 6px;
+    padding: 2rem;
+    margin: 2rem 0;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    line-height: 1.5; /* Tighter spacing like TOML files */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    overflow-x: visible; /* No horizontal scrollbar */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Section headers inside code block */
+.code-block h2 {
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 1.5rem 0 0.5rem 0; /* Reduced bottom margin to bring closer to entries */
+    letter-spacing: 0.05em;
+}
+
+.code-block h2:first-child {
+    margin-top: 0;
+}
+
+/* Config row - simple flexbox that wraps */
+.config-row {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on narrow screens */
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.15rem 0; /* Tighter row spacing */
+    font-size: 0.95rem;
+}
+
+/* Key (left side) - Coral brand color */
+.config-row .key {
+    color: var(--accent); /* Coral: rgb(255,98,102) */
+    font-weight: 600;
+}
+
+/* Operator = */
+.config-row .op {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+}
+
+/* String value (wrapped in quotes) - Soft cyan */
+.config-row .string {
+    color: #7dd3fc; /* Soft cyan for good contrast */
+    font-weight: 400;
+}
+
+/* Comment (muted, italic) */
+.config-row .comment {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+    font-weight: 400;
+    flex: 1 1 auto; /* Allow comment to take remaining space */
+    min-width: fit-content; /* Try to stay on same line */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Mobile: Smaller fonts, reduced padding */
+@media (max-width: 683px) {
+    .config-row {
+        font-size: 0.9rem;
+    }
+
+    .code-block {
+        padding: 1.5rem;
+    }
+}
